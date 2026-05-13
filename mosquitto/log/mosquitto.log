@@ -1,0 +1,12 @@
+1778226568: mosquitto version 2.1.2 starting
+1778226568: Config loaded from /mosquitto/config/mosquitto.conf.
+1778226568: Bridge support available.
+1778226568: Persistence support available.
+1778226568: TLS support available.
+1778226568: TLS-PSK support available.
+1778226568: Websockets support available.
+1778226568: Opening ipv4 listen socket on port 1883.
+1778226568: mosquitto version 2.1.2 running
+1778228369: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1778229009: mosquitto version 2.1.2 terminating
+1778229009: Saving in-memory database to /mosquitto/data//mosquitto.db.

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\THUC\\\\TRAM_QUAN_TRAC\\\\backend\\\\services\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\THUC\\\\TRAM_QUAN_TRAC\\\\backend\\\\routers\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\THUC\\\\TRAM_QUAN_TRAC\\\\frontend\\\\src\\\\components\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\THUC\\\\TRAM_QUAN_TRAC\\\\frontend\\\\src\\\\hooks\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\THUC\\\\TRAM_QUAN_TRAC\\\\frontend\\\\src\\\\pages\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\THUC\\\\TRAM_QUAN_TRAC\\\\frontend\\\\src\\\\utils\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\THUC\\\\TRAM_QUAN_TRAC\\\\simulator\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\THUC\\\\TRAM_QUAN_TRAC\\\\mosquitto\\\\config\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\THUC\\\\TRAM_QUAN_TRAC\\\\mosquitto\\\\data\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"c:\\\\Users\\\\THUC\\\\TRAM_QUAN_TRAC\\\\mosquitto\\\\log\")"
+    ]
+  }
+}

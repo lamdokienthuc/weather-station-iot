@@ -1,0 +1,44 @@
+Tóm tắt — Tích hợp Machine Learning vào Trạm quan trắc IoT
+Những gì đã triển khai
+3 module ML theo thiết kế trong CLAUDE_ML.md:
+
+Module	Approach	Trạng thái
+A — Anomaly Detection	Isolation Forest + rolling z-score	✅ Backend + Notebook + UI
+B — Time-series Forecast	Prophet (temp, humid, pm25)	✅ Backend + Notebook
+C — Rain Prediction	XGBoost classifier	✅ Backend + Notebook + UI
+File đã tạo / chỉnh sửa
+Backend (Python)
+
+backend/services/ml/__init__.py
+backend/services/ml/data_prep.py — feature engineering chung cho cả 3 module
+backend/services/ml/anomaly.py — load + chạy Isolation Forest
+backend/services/ml/forecast.py — load + chạy Prophet
+backend/services/ml/rain.py — load + chạy XGBoost
+backend/routers/ml.py — 4 REST endpoints mới
+backend/main.py — thêm ML router vào app
+backend/requirements.txt — thêm scikit-learn, xgboost, prophet, pandas, numpy, joblib
+Notebooks (train offline)
+
+notebooks/01_data_collection.ipynb — kéo data Open-Meteo 2023–2024, EDA
+notebooks/02_anomaly_detection.ipynb — train + tune + export anomaly_model.pkl
+notebooks/03_forecast.ipynb — train Prophet + walk-forward CV + export forecast_*.pkl
+notebooks/04_rain_prediction.ipynb — train XGBoost + GridSearchCV + export rain_model.pkl
+Frontend (React)
+
+frontend/src/components/MlPanel.jsx — hiển thị anomaly score bar + rain probability bar
+frontend/src/pages/Dashboard.jsx — tích hợp MlPanel, tự fetch /api/ml/* mỗi khi nhận data mới
+Khác
+
+models/.gitkeep — thư mục chứa file .pkl sau khi train
+.gitignore — thêm models/*.pkl, data/raw/, notebooks/.ipynb_checkpoints/
+Cách hoạt động hiện tại
+Khi chưa có file .pkl → API trả về status: "not_trained" → Dashboard hiển thị "Chưa train — chạy notebooks".
+
+Khi đã train xong → copy .pkl vào models/ → restart backend → Dashboard hiển thị anomaly score và rain probability thật.
+
+Bước tiếp theo để dùng được
+
+1. pip install jupyter matplotlib seaborn requests  (trong venv)
+2. jupyter notebook notebooks/
+3. Chạy lần lượt: 01 → 02 → 04 (03 nếu muốn forecast)
+4. Restart backend
